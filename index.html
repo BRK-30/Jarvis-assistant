@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J.A.R.V.I.S.</title>
+  <style>
+    body {
+      background: #06111f;
+      color: #00d9ff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 60px 15px;
+    }
+    button {
+      background: #00bfff;
+      color: #00111f;
+      border: 0;
+      padding: 16px 25px;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    #result { color: white; margin-top: 25px; }
+  </style>
+</head>
+<body>
+  <h1>J.A.R.V.I.S.</h1>
+  <p>Voice Recognition Test</p>
+  <button onclick="listen()">🎙️ TEST MICROPHONE</button>
+  <p id="result">Waiting for your command...</p>
+
+  <script>
+    function listen() {
+      const Speech = window.SpeechRecognition ||
+                     window.webkitSpeechRecognition;
+
+      if (!Speech) {
+        document.getElementById("result").textContent =
+          "Speech recognition is not supported in this browser.";
+        return;
+      }
+
+      const recognition = new Speech();
+      recognition.lang = "en-IN";
+
+      recognition.onresult = event => {
+        document.getElementById("result").textContent =
+          "Heard: " + event.results[0][0].transcript;
+      };
+
+      recognition.onerror = event => {
+        document.getElementById("result").textContent =
+          "Microphone error: " + event.error;
+      };
+
+      recognition.start();
+      document.getElementById("result").textContent =
+        "Listening...";
+    }
+  </script>
+</body>
+</html>
